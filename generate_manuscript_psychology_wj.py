@@ -89,29 +89,29 @@ def main():
     add_paragraph(doc, (
         "Network analysis has become a prominent framework for understanding psychopathology, "
         "yet the field lacks a continuous, bounded metric for quantifying how much a symptom "
-        "correlation network reorganizes between conditions. The Network Comparison Test (NCT) "
-        "provides a binary verdict (different or not different) but cannot quantify reorganization "
-        "magnitude or distinguish dose-response gradients. This study introduces weighted Jaccard "
-        "similarity (WJ) as a continuous measure of correlation architecture reorganization applied "
-        "to psychometric item-level data. Three independent datasets were analyzed: a positive "
-        "psychology randomized controlled trial (N = 295; 44 items; 6 timepoints), a cross-sectional "
-        "mental health screening survey (N = 24,292; 37 items; PHQ-9, GAD-7, ISI, PSS), and a "
-        "cross-sectional psychopathology survey (N = 39,775; 42 items; DASS-42). Additionally, a "
-        "clinical PTSD treatment dataset (N = 124; 25 items; 4 timepoints) provided treatment "
-        "sensitivity evidence. Results demonstrated a monotonic dose-response relationship between "
-        "depression severity and symptom architecture reorganization (WJ = 0.605 for mild to "
-        "WJ = 0.474 for severe; all p < .001, FDR-corrected). Cascade staging "
-        "was observed: reorganization originated within depression items at mild severity and "
-        "propagated to cross-instrument pairs at severe levels. Within-person profile change "
-        "correlated with symptom improvement (rho = 0.179-0.270, p < .05 at 4/5 timepoints), and "
-        "improvers exhibited significantly greater profile reorganization than non-improvers "
-        "(p < .001), indicating that architecture change is a measurable correlate of clinical "
-        "change and a potential treatment monitoring tool. Direct comparison with NCT confirmed "
-        "that WJ provides continuous reorganization magnitude where NCT provides only binary "
-        "classification. All findings were robust across correlation methods (Spearman-Pearson "
-        "difference < 0.03) and edge thresholds. WJ offers network psychometry a standardized, "
-        "interpretable, cross-study comparable metric for measuring how much symptom architectures "
-        "change."
+        "correlation network differs between conditions. The Network Comparison Test (NCT) "
+        "provides a binary verdict (different or not different) but cannot quantify the magnitude "
+        "of architectural difference or distinguish dose-response gradients. This study introduces "
+        "weighted Jaccard similarity (WJ) as a continuous measure of correlation architecture "
+        "divergence applied to psychometric item-level data. Three independent datasets were "
+        "analyzed: a positive psychology randomized controlled trial (N = 295; 44 items; 6 "
+        "timepoints), a cross-sectional mental health screening survey (N = 24,292; 37 items; "
+        "PHQ-9, GAD-7, ISI, PSS), and a cross-sectional psychopathology survey (N = 39,775; 42 "
+        "items; DASS-42). Additionally, a clinical PTSD treatment dataset (N = 124; 25 items; 4 "
+        "timepoints) provided treatment sensitivity evidence. Cross-sectional results demonstrated "
+        "a monotonic dose-response relationship between depression severity and symptom architecture "
+        "divergence (WJ = 0.605 for mild to WJ = 0.474 for severe; all p < .001, FDR-corrected). "
+        "Cascade staging was observed: architectural differences originated within depression items "
+        "at mild severity and extended to cross-instrument pairs at severe levels. In longitudinal "
+        "data, within-person profile change correlated with symptom improvement (rho = 0.179-0.270, "
+        "p < .05 at 4/5 timepoints), and improvers exhibited significantly greater profile "
+        "reorganization than non-improvers (p < .001), indicating that architecture change is a "
+        "measurable correlate of clinical change and a potential treatment monitoring tool. Direct "
+        "comparison with NCT confirmed that WJ provides continuous divergence magnitude where NCT "
+        "provides only binary classification. All findings were robust across correlation methods "
+        "(Spearman-Pearson difference < 0.03) and edge thresholds. WJ offers network psychometry a "
+        "standardized, interpretable, cross-study comparable metric for measuring how much symptom "
+        "architectures differ between conditions."
     ))
 
     p = doc.add_paragraph()
@@ -172,12 +172,20 @@ def main():
         "producing a continuous similarity score bounded between 0 (complete dissimilarity) and 1 "
         "(perfect similarity). Applied to the upper triangles of two correlation matrices, WJ "
         "measures how similar two correlation architectures are, with (1 - WJ) representing the "
-        "proportion of the architecture that has reorganized."
+        "proportion of the architecture that differs between conditions. WJ was selected over "
+        "alternative matrix comparison metrics (e.g., cosine similarity, Frobenius norm, "
+        "correlation between edge vectors) because it provides a bounded [0, 1] index with direct "
+        "interpretability: a WJ of 0.60 means 60% of the correlation architecture is shared and "
+        "40% differs. This interpretability is critical for clinical application, where the "
+        "magnitude of architectural difference must be communicable to non-statistical audiences. "
+        "Additionally, WJ weights stronger correlations more heavily than weaker ones through the "
+        "min/max ratio, ensuring that reorganization of strong relationships contributes "
+        "proportionally more to the index than reorganization of near-zero correlations."
     ))
 
     add_paragraph(doc, (
         "WJ has been previously validated as a domain-invariant measure of correlation network "
-        "reorganization across multiple fields outside psychology, including genomics, industrial "
+        "divergence across multiple fields outside psychology, including genomics, industrial "
         "monitoring, financial markets, and ecological systems. The present study represents its "
         "first application to psychometric symptom networks. Specifically, this study: "
         "(a) demonstrates WJ on three independent psychometric datasets spanning treatment, "
@@ -213,10 +221,14 @@ def main():
     ))
 
     add_paragraph(doc, (
-        "To detect sign inversions (e.g., a positive correlation becoming negative), signed WJ was "
-        "also computed by mapping correlations from [-1, 1] to [0, 1] via (r + 1)/2 before applying "
-        "the Jaccard formula. The gap between unsigned and signed WJ quantifies the contribution "
-        "of sign inversions to overall reorganization. Binary Jaccard was computed by thresholding "
+        "Because unsigned WJ operates on absolute correlations, it is blind to sign inversions "
+        "(e.g., r = +0.5 becoming r = -0.5 scores as zero change). To quantify the prevalence of "
+        "sign inversions, the percentage of pairwise correlations that reversed sign between "
+        "conditions was computed for each comparison. A sign-preserved variant of WJ (mapping "
+        "correlations from [-1, 1] to [0, 2] via r + 1 before applying the min/max ratio) was "
+        "also computed; the gap between unsigned and sign-preserved WJ provides an approximate "
+        "indicator of sign-inversion contribution, though the sign-inversion percentage is the "
+        "primary metric reported in the results. Binary Jaccard was computed by thresholding "
         "correlations at |r| >= 0.3 to capture topological changes (connections gained or lost)."
     ))
 
@@ -232,8 +244,13 @@ def main():
         "Benjamini-Hochberg false discovery rate (FDR) procedure across all tested comparisons. "
         "Ninety-five percent bootstrap confidence intervals (1,000 iterations) were computed for "
         "all primary WJ estimates. Effect sizes were computed as Cohen's d relative to the "
-        "permutation null distribution: d = (WJ_observed - mean_null) / SD_null. All analyses "
-        "used a fixed random seed (42) for reproducibility."
+        "permutation null distribution: d = (WJ_observed - mean_null) / SD_null. Because the "
+        "permutation null has very low variance at large sample sizes (e.g., SD < 0.01 at "
+        "N = 24,292), the resulting Cohen's d values are large in absolute terms; these values "
+        "reflect the precision of the estimate rather than effect magnitude in conventional "
+        "psychological terms. WJ values and divergence percentages (1 - WJ) provide more "
+        "interpretable effect magnitude. All analyses used a fixed random seed (42) for "
+        "reproducibility."
     ))
 
     add_heading(doc, "Network Comparison Test Implementation", level=2)
@@ -315,7 +332,7 @@ def main():
     # ========================================================================
     add_heading(doc, "Results", level=1)
 
-    add_heading(doc, "Dose-Response Relationship Between Severity and Architecture Reorganization", level=2)
+    add_heading(doc, "Dose-Response Relationship Between Severity and Architecture Divergence", level=2)
 
     add_paragraph(doc, (
         "In the Xinxiang dataset (N = 24,292), WJ decreased monotonically with increasing "
@@ -326,37 +343,39 @@ def main():
         "Kendall's tau indicated perfect monotonic ordering across four severity levels "
         "(tau = -1.000), though the small number of ordinal levels limits formal significance "
         "(p = .083); the individual permutation p-values (all p < .001) provide the primary "
-        "statistical evidence for the dose-response pattern. Cohen's d values ranged "
-        "from -35.5 (none vs. mild) to -44.6 (none vs. moderate), indicating large effects "
-        "relative to the permutation null. The dose-response pattern was replicated in the "
-        "DASS-42 dataset (N = 39,775): normal vs. mild WJ = 0.676, normal vs. moderate "
+        "statistical evidence for the dose-response pattern. Sign inversions were prevalent, "
+        "with 27-33% of pairwise correlations reversing sign between severity groups, indicating "
+        "that a substantial fraction of architectural difference involves qualitative relationship "
+        "reversals rather than magnitude changes alone. The dose-response pattern was replicated "
+        "in the DASS-42 dataset (N = 39,775): normal vs. mild WJ = 0.676, normal vs. moderate "
         "WJ = 0.712, normal vs. severe WJ = 0.684, and normal vs. extremely severe WJ = 0.706 "
         "(all p < .001, FDR-corrected)."
     ))
 
-    add_heading(doc, "Cascade Staging: Reorganization Propagates Across Instruments", level=2)
+    add_heading(doc, "Cascade Staging: Architectural Differences Extend Across Instruments", level=2)
 
     add_paragraph(doc, (
-        "Pair-level analysis revealed that the pairs driving reorganization shifted systematically "
-        "with severity. At mild severity, the top reorganizing pairs were within-instrument "
-        "PHQ-9 pairs (PHQ_q1-PHQ_q2: delta_r = -0.276; PHQ_q2-PHQ_q4: delta_r = -0.265). At "
-        "moderate severity, perceived stress items emerged (PSS_q7-PSS_q12: delta_r = 0.399). "
-        "At severe levels, cross-instrument pairs dominated the top reorganizers "
+        "Pair-level analysis revealed that the pairs driving architectural divergence shifted "
+        "systematically with severity. At mild severity, the top diverging pairs were "
+        "within-instrument PHQ-9 pairs (PHQ_q1-PHQ_q2: delta_r = -0.276; PHQ_q2-PHQ_q4: "
+        "delta_r = -0.265). At moderate severity, perceived stress items emerged "
+        "(PSS_q7-PSS_q12: delta_r = 0.399). At severe levels, cross-instrument pairs dominated "
         "(ISI_q6-PSS_q10: delta_r = -0.582; ISI_q6-PSS_q9: delta_r = -0.582). This cascade "
-        "staging pattern -- reorganization originating within the core-affected domain and "
-        "propagating to cross-domain relationships -- is consistent with theoretical predictions "
-        "of network theory (Borsboom, 2017) and empirical patterns observed in sensor network "
-        "degradation monitoring."
+        "staging pattern -- architectural differences concentrated within the core-affected domain "
+        "at lower severity and extending to cross-domain relationships at higher severity -- is "
+        "consistent with theoretical predictions of network theory (Borsboom, 2017). Because "
+        "these comparisons are cross-sectional, the term 'cascade' describes the spatial pattern "
+        "of divergence across severity strata, not a temporal process observed within individuals."
     ))
 
     add_paragraph(doc, (
-        "Within-instrument WJ analysis confirmed differential reorganization: PHQ-9 (depression) "
-        "exhibited the greatest reorganization (WJ = 0.466), followed by GAD-7 (anxiety; "
-        "WJ = 0.514), ISI (insomnia; WJ = 0.534), and PSS (perceived stress; WJ = 0.658). In the "
-        "DASS-42, the depression subscale reorganized most (WJ = 0.540), anxiety moderately "
-        "(WJ = 0.705), and stress remained nearly preserved (WJ = 0.909). The instrument measuring "
-        "the condition used for severity stratification consistently showed the greatest "
-        "architectural change."
+        "Within-instrument WJ analysis confirmed differential divergence: PHQ-9 (depression) "
+        "exhibited the greatest architectural difference from baseline (WJ = 0.466), followed by "
+        "GAD-7 (anxiety; WJ = 0.514), ISI (insomnia; WJ = 0.534), and PSS (perceived stress; "
+        "WJ = 0.658). In the DASS-42, the depression subscale diverged most (WJ = 0.540), anxiety "
+        "moderately (WJ = 0.705), and stress remained nearly preserved (WJ = 0.909). The "
+        "instrument measuring the condition used for severity stratification consistently showed "
+        "the greatest architectural difference."
     ))
 
     add_heading(doc, "Temporal Dynamics of Architecture Reorganization", level=2)
@@ -418,12 +437,12 @@ def main():
     add_paragraph(doc, (
         "NCT and WJ were applied to three identical Xinxiang severity comparisons. NCT "
         "identified all three as structurally different (all p < .05) but could not distinguish "
-        "between them: all received the same binary verdict. WJ quantified reorganization "
-        "magnitude: none vs. mild = 39.5% reorganization, none vs. severe = 52.0%, and mild "
-        "vs. severe = 49.3% (Figure 4). The NCT global strength test was nonsignificant for two of three "
-        "comparisons (none vs. mild, p = .065; none vs. severe, p = .093), suggesting that "
-        "architectural reorganization occurred without changes in total network connectivity -- "
-        "a pattern WJ detects directly."
+        "between them: all received the same binary verdict. WJ quantified divergence "
+        "magnitude: none vs. mild = 39.5% divergence, none vs. severe = 52.0%, and mild "
+        "vs. severe = 49.3% (Figure 4). The NCT global strength test was nonsignificant for two "
+        "of three comparisons (none vs. mild, p = .065; none vs. severe, p = .093), suggesting "
+        "that architectures differed without changes in total network connectivity -- a pattern "
+        "WJ detects directly."
     ))
 
     add_heading(doc, "Sensitivity Analyses", level=2)
@@ -443,50 +462,51 @@ def main():
 
     add_paragraph(doc, (
         "This study introduced weighted Jaccard similarity as a continuous measure of "
-        "psychometric correlation network reorganization and demonstrated its utility across "
+        "psychometric correlation network divergence and demonstrated its utility across "
         "four independent datasets, three instrument batteries, and multiple analytical designs. "
-        "The primary findings are: (a) symptom architecture reorganizes monotonically with "
-        "severity, producing a dose-response gradient that NCT cannot resolve; (b) reorganization "
-        "cascades from within-instrument to cross-instrument pairs, revealing propagation dynamics "
-        "invisible to summary metrics; (c) architecture reorganization requires approximately "
-        "two weeks to manifest and persists thereafter; and (d) within-person profile "
-        "reorganization correlates with clinical improvement."
+        "The primary findings are: (a) symptom architecture differs monotonically with "
+        "severity in cross-sectional data, producing a dose-response gradient that NCT cannot "
+        "resolve; (b) architectural differences extend from within-instrument to cross-instrument "
+        "pairs at higher severity, revealing structural dynamics invisible to summary metrics; "
+        "(c) in longitudinal data, architecture reorganization requires approximately two weeks "
+        "to manifest and persists thereafter; and (d) within-person profile reorganization "
+        "correlates with clinical improvement."
     ))
 
     add_heading(doc, "WJ Complements Existing Network Comparison Methods", level=2)
 
     add_paragraph(doc, (
         "WJ does not replace NCT but addresses a different question. NCT asks whether two "
-        "networks differ (hypothesis testing); WJ asks how much the architecture reorganized "
+        "networks differ (hypothesis testing); WJ asks how much the architecture differs "
         "(measurement). This distinction parallels the difference between a t-test (\"are these "
         "means different?\") and Cohen's d (\"how different are they?\"). Both are informative; "
         "neither subsumes the other. The head-to-head comparison in the present data illustrates "
         "this complementarity: NCT correctly identified all severity comparisons as structurally "
-        "different, while WJ quantified the gradient from 39.5% to 52.0% reorganization."
+        "different, while WJ quantified the gradient from 39.5% to 52.0% divergence."
     ))
 
     add_paragraph(doc, (
         "WJ also offers practical advantages for cross-study comparison. Because WJ is bounded "
         "between 0 and 1 and computed on standardized correlation vectors, it provides a common "
-        "metric for comparing reorganization across instruments, populations, and studies. A WJ "
+        "metric for comparing divergence across instruments, populations, and studies. A WJ "
         "of 0.65 from a depression severity comparison using the PHQ-9 is directly comparable to "
         "a WJ of 0.65 from a treatment study using the BDI-II, enabling meta-analytic synthesis "
-        "of architecture reorganization across the network psychometry literature."
+        "of architecture divergence across the network psychometry literature."
     ))
 
-    add_heading(doc, "Cascade Staging Reveals Reorganization Dynamics", level=2)
+    add_heading(doc, "Cascade Staging Reveals Divergence Dynamics", level=2)
 
     add_paragraph(doc, (
-        "The cascade staging finding -- reorganization originating within depression items and "
-        "propagating to cross-instrument pairs at higher severity -- is consistent with network "
-        "theory's prediction that disorder activation spreads through symptom-to-symptom connections "
-        "(Borsboom, 2017). This finding extends the observation that specific symptoms are "
-        "differentially central (Fried et al., 2017) by demonstrating that specific symptom "
-        "relationships are differentially affected at different severity levels. "
-        "The pair-level decomposition that WJ enables -- identifying which specific symptom "
-        "pairs contribute most to overall architecture reorganization -- provides information "
-        "about reorganization dynamics that aggregate metrics (global strength, density) cannot "
-        "capture."
+        "The cascade staging finding -- architectural differences concentrated within depression "
+        "items at lower severity and extending to cross-instrument pairs at higher severity -- is "
+        "consistent with network theory's prediction that disorder activation spreads through "
+        "symptom-to-symptom connections (Borsboom, 2017). This finding extends the observation "
+        "that specific symptoms are differentially central (Bringmann et al., 2019; Fried et al., "
+        "2017) by demonstrating that specific symptom relationships are differentially affected "
+        "at different severity levels. The pair-level decomposition that WJ enables -- identifying "
+        "which specific symptom pairs contribute most to overall architectural divergence -- "
+        "provides information about divergence structure that aggregate metrics (global strength, "
+        "density) cannot capture."
     ))
 
     add_heading(doc, "Clinical Implications", level=2)
@@ -515,8 +535,9 @@ def main():
 
     add_paragraph(doc, (
         "Several limitations should be noted. First, all comparisons in the Xinxiang and DASS-42 "
-        "datasets are cross-sectional; severity-based group comparisons do not establish that "
-        "architecture reorganizes as an individual transitions from mild to severe depression. "
+        "datasets are cross-sectional; severity-based group comparisons establish that "
+        "architectures differ across severity strata but do not demonstrate that architecture "
+        "reorganizes as an individual transitions from mild to severe depression. "
         "Longitudinal within-person architecture tracking with repeated full item-level assessments "
         "would provide stronger evidence. Second, the AHI-CES-D interventions did not produce "
         "differential reorganization, limiting the ability to test WJ as a treatment sensitivity "
@@ -552,13 +573,14 @@ def main():
 
     add_paragraph(doc, (
         "Weighted Jaccard similarity provides network psychometry with a continuous, bounded, "
-        "interpretable metric for quantifying how much a symptom correlation architecture has "
-        "reorganized between conditions. It complements the Network Comparison Test by answering "
-        "\"how much\" where NCT answers \"whether.\" The dose-response gradient, cascade staging "
-        "dynamics, temporal reorganization profile, and within-person correlates demonstrated here "
-        "illustrate analytical capabilities that binary network comparison cannot provide. WJ "
-        "requires no specialized software beyond standard correlation computation and is applicable "
-        "to any psychometric instrument administered at the item level."
+        "interpretable metric for quantifying how much a symptom correlation architecture differs "
+        "between conditions or reorganizes over time. It complements the Network Comparison Test "
+        "by answering \"how much\" where NCT answers \"whether.\" The dose-response gradient, "
+        "cascade staging pattern, temporal reorganization profile, and within-person clinical "
+        "correlates demonstrated here illustrate analytical capabilities that binary network "
+        "comparison cannot provide. WJ requires no specialized software beyond standard "
+        "correlation computation and is applicable to any psychometric instrument administered "
+        "at the item level."
     ))
 
     # ========================================================================
@@ -583,7 +605,7 @@ def main():
         "dataset is available from openpsychometrics.org. The Berle PTSD dataset is available from "
         "OSF (osf.io/b24dm). All analysis code is available at "
         "https://github.com/nwharbert8-ui/psychology-wj-networks "
-        "(https://doi.org/10.5281/zenodo.[ZENODO_DOI])."
+        "(https://doi.org/10.5281/zenodo.19162176)."
     ))
 
     add_heading(doc, "CRediT Author Statement", level=1)
