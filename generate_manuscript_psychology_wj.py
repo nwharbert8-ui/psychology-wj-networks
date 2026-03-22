@@ -524,6 +524,25 @@ def main():
     ))
 
     add_paragraph(doc, (
+        "A concrete workflow illustrates this application: a clinician administering the PHQ-9 "
+        "weekly to a caseload of patients could compute WJ between the item-level correlation "
+        "matrix at intake and the current session. A declining WJ (increasing architectural "
+        "divergence from intake) would indicate that the patient's symptom relationships are "
+        "shifting -- a signal of therapeutic process that may precede or accompany total score "
+        "reduction. Patients whose WJ remains stable despite score improvement may be exhibiting "
+        "superficial symptom suppression without structural change, warranting closer monitoring."
+    ))
+
+    add_paragraph(doc, (
+        "Importantly, WJ is agnostic to whether symptom networks are best understood as causal "
+        "systems (Borsboom, 2017) or as reflections of latent variables. Both theoretical "
+        "frameworks predict that correlation structures differ across severity levels; WJ measures "
+        "the magnitude of that difference without adjudicating between generative models. This "
+        "theoretical neutrality is a feature, not a limitation -- it allows WJ to serve as a "
+        "descriptive tool within either framework."
+    ))
+
+    add_paragraph(doc, (
         "The gender difference in symptom architecture (WJ = 0.670 at equivalent severity) has "
         "implications for treatment personalization. If males and females with the same PHQ-9 "
         "total score have different symptom relationship structures, interventions targeting "
